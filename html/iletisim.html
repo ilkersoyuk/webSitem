@@ -1,145 +1,66 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/iletisim.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
-    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="İlker Ahmet Söyük’e e-posta, GitHub ve LinkedIn üzerinden ulaşın.">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>İletişim | İlker Ahmet Söyük</title>
+  <link rel="icon" href="../jpg/is-monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../html/script.js" defer></script>
 </head>
-<body>
-    <div class="container">
-        <div class="navbar">
-           <ul>
-            <li> <a href="html/hakkimda.html" >HAKKIMDA</a></li>
-            <li> <a href="html/ozgecmisim.html">ÖZGEÇMİŞİM</a></li>
-            <li> <a href="html/memleketim.html">MEMLEKETİM</a></li>
-            <li> <a href="html/takimim.html">TAKIMIM</a></li>
-            <li> <a href="html/iletisim.html">İLETİŞİM</a></li>
-           </ul>
-        </div>
-    </div>
-  <div id="app">
-        <h1>İletişim Formu</h1>
-        <form @submit.prevent="submitForm" id="iletisimForm" method="POST" action="goster.php">
-
-            <label>Adınız Soyadınız:</label>
-            <input type="text" v-model="form.name" />
-
-            <label>E-posta:</label>
-            <input type="text" v-model="form.email" />
-
-            <label>Telefon:</label>
-            <input type="text" v-model="form.phone" />
-
-            <label>Cinsiyet:</label>
-            <input type="radio" id="erkek" value="Erkek" v-model="form.gender" />
-            <label for="erkek" style="display:inline;">Erkek</label>
-            <input type="radio" id="kadin" value="Kadın" v-model="form.gender" />
-            <label for="kadin" style="display:inline;">Kadın</label>
-
-            <label>Hobileriniz (birden fazla seçilebilir):</label>
-            <input type="checkbox" id="sinema" value="Sinema" v-model="form.hobbies" />
-            <label for="sinema" style="display:inline;">Sinema</label>
-            <input type="checkbox" id="spor" value="Spor" v-model="form.hobbies" />
-            <label for="spor" style="display:inline;">Spor</label>
-            <input type="checkbox" id="muzik" value="Müzik" v-model="form.hobbies" />
-            <label for="muzik" style="display:inline;">Müzik</label>
-
-            <label>Mesajınız:</label>
-            <textarea v-model="form.message"></textarea>
-
-            <div class="button-container">
-                <button type="button" @click="vanillaValidate">JS ile Kontrol Et & Gönder</button>
-                <button type="button" @click="vueValidate">Vue.js ile Kontrol Et & Gönder</button>
-                <button type="button" @click="resetForm">Temizle</button>
-            </div>
-
-            <div v-if="errors.length" class="error">
-                <ul>
-                    <li v-for="error in errors">{{ error }}</li>
-                </ul>
-            </div>
-        </form>
-    </div>
-
-    <script>
-    new Vue({
-        el: '#app',
-        data: {
-            form: {
-                name: '',
-                email: '',
-                phone: '',
-                gender: '',
-                hobbies: [],
-                message: ''
-            },
-            errors: []
-        },
-        methods: {
-            resetForm() {
-                this.form = {
-                    name: '',
-                    email: '',
-                    phone: '',
-                    gender: '',
-                    hobbies: [],
-                    message: ''
-                };
-                this.errors = [];
-            },
-            vanillaValidate() {
-                this.errors = [];
-                if (!this.form.name) this.errors.push('Ad Soyad boş olamaz.');
-                if (!this.form.email) this.errors.push('E-posta boş olamaz.');
-                if (!this.form.phone) this.errors.push('Telefon boş olamaz.');
-                if (!this.form.gender) this.errors.push('Cinsiyet seçiniz.');
-                if (!this.form.message) this.errors.push('Mesaj boş olamaz.');
-
-                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (this.form.email && !emailPattern.test(this.form.email))
-                    this.errors.push('Geçerli bir e-posta giriniz.');
-
-                const phonePattern = /^[0-9]+$/;
-                if (this.form.phone && !phonePattern.test(this.form.phone))
-                    this.errors.push('Telefon sadece rakamlardan oluşmalı.');
-
-                if (this.errors.length === 0) {
-                    document.getElementById('iletisimForm').submit();
-                }
-            },
-            vueValidate() {
-                this.errors = [];
-                if (!this.form.name) this.errors.push('Ad Soyad boş olamaz.');
-                if (!this.form.email) this.errors.push('E-posta boş olamaz.');
-                if (!this.form.phone) this.errors.push('Telefon boş olamaz.');
-                if (!this.form.gender) this.errors.push('Cinsiyet seçiniz.');
-                if (!this.form.message) this.errors.push('Mesaj boş olamaz.');
-
-                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (this.form.email && !emailPattern.test(this.form.email))
-                    this.errors.push('Geçerli bir e-posta giriniz.');
-
-                const phonePattern = /^[0-9]+$/;
-                if (this.form.phone && !phonePattern.test(this.form.phone))
-                    this.errors.push('Telefon sadece rakamlardan oluşmalı.');
-
-                if (this.errors.length === 0) {
-                    document.getElementById('iletisimForm').submit();
-                }
-            },
-            submitForm() {
-            }
-        }
-    });
-    </script>
-
-    
-
-    <footer>
-            <p>&copy; Bu Sitenin Tüm Hakları İlker Ahmet Söyük'e Aittir.</p>
-    </footer>
+<body id="ust" class="contact-page">
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+<header class="site-header" data-header>
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">İS</span><span>İlker Ahmet Söyük</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menü <span class="menu-icon" aria-hidden="true"></span></button>
+    <nav id="site-nav" aria-label="Ana menü">
+      <ul>
+        <li><a href="../index.html">Hakkımda</a></li>
+        <li><a href="ozgecmisim.html">Özgeçmiş</a></li>
+        <li><a href="ilgiAlanlarim.html">İlgi Alanlarım</a></li>
+        <li><a href="memleketim.html">Kastamonu</a></li>
+        <li><a href="takimim.html">Fenerbahçe</a></li>
+        <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="icerik" tabindex="-1">
+<section class="page-intro shell" aria-labelledby="sayfa-baslik">
+  <p class="eyebrow"><span>06</span> İletişim</p>
+  <h1 id="sayfa-baslik">İletişime geçin</h1>
+  <p class="intro-copy">Bir proje fikriniz, sorunuz ya da paylaşmak istediğiniz bir şey varsa bana yazabilirsiniz.</p>
+</section>
+<div class="shell contact-layout content-end">
+  <aside class="panel contact-card" aria-labelledby="kanallar"><p class="eyebrow"><span>01</span> Bağlantılar</p><h2 id="kanallar">Doğrudan ulaşın</h2><a class="email-address" href="mailto:ilker.soyuk@ogr.sakarya.edu.tr">ilker.soyuk@ogr.sakarya.edu.tr</a>
+    <ul class="link-list"><li><a href="https://github.com/ilkersoyuk" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span><span class="sr-only"> (yeni sekmede)</span></a></li><li><a href="https://www.linkedin.com/in/ilker-ahmet-s%C3%B6y%C3%BCk-a75661323/" target="_blank" rel="noopener noreferrer">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (yeni sekmede)</span></a></li></ul>
+  </aside>
+  <section class="panel" aria-labelledby="mesaj"><p class="eyebrow"><span>02</span> E-posta</p><h2 id="mesaj">Mesaj taslağı</h2>
+    <p id="contact-note">Form bir e-posta taslağı hazırlar. Mesaj yalnızca e-posta uygulamanızda gönderirseniz iletilir.</p>
+    <noscript><p>Taslak hazırlamak için JavaScript gerekir. <a href="mailto:ilker.soyuk@ogr.sakarya.edu.tr">Doğrudan e-posta yaz</a>.</p></noscript>
+    <form id="contact-form" aria-describedby="contact-note" hidden>
+      <div class="pair field-pair">
+        <div class="field"><label for="full-name">Adınız</label><input id="full-name" name="full-name" autocomplete="name" maxlength="100" required placeholder="Ad Soyad"></div>
+        <div class="field"><label for="reply-email">E-posta adresiniz</label><input type="email" id="reply-email" name="reply-email" autocomplete="email" maxlength="254" required placeholder="ornek@eposta.com"></div>
+      </div>
+      <div class="field"><label for="message">Mesajınız</label><textarea id="message" name="message" rows="6" maxlength="1500" required placeholder="Merhaba İlker…"></textarea></div>
+      <div class="actions"><button class="btn btn-primary" type="submit">Taslağı önizle <span aria-hidden="true">→</span></button><button class="btn btn-quiet" type="reset">Temizle</button></div>
+    </form>
+    <section class="draft" id="message-preview" aria-labelledby="preview-title" hidden>
+      <h3 id="preview-title" tabindex="-1">Taslak önizlemesi</h3><p class="draft-meta"></p><p class="draft-body"></p>
+      <a class="btn btn-primary" id="open-email" data-email="ilker.soyuk@ogr.sakarya.edu.tr">E-posta uygulamasında aç <span aria-hidden="true">↗</span></a>
+    </section>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div><a class="footer-name" href="../index.html">İlker Ahmet Söyük</a><p>Kişisel web sitesi</p></div>
+    <div class="footer-links"><a href="https://github.com/ilkersoyuk" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span><span class="sr-only"> (yeni sekmede)</span></a><a href="https://www.linkedin.com/in/ilker-ahmet-s%C3%B6y%C3%BCk-a75661323/" target="_blank" rel="noopener noreferrer">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (yeni sekmede)</span></a><a href="#ust">Başa dön <span aria-hidden="true">↑</span></a></div>
+  </div>
+</footer>
 </body>
 </html>
