@@ -9,6 +9,7 @@
   <link rel="icon" href="../jpg/is-monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/site.css">
   <script src="../html/script.js" defer></script>
+  <script src="../html/media.js" defer></script>
 </head>
 <body id="ust" class="city-page">
 <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -29,10 +30,14 @@
   </div>
 </header>
 <main id="icerik" tabindex="-1">
-<section class="page-intro shell" aria-labelledby="sayfa-baslik">
-  <p class="eyebrow"><span>04</span> Memleketim</p>
-  <h1 id="sayfa-baslik">Kastamonu</h1>
-  <p class="intro-copy">Ailemin memleketi Kastamonu. Şehrin tarihî sokaklarından Karadeniz kıyısına uzanan dört durağı bu sayfada bir araya getirdim.</p>
+<section class="city-hero" aria-labelledby="sayfa-baslik">
+  <video data-loop muted loop playsinline preload="metadata" aria-hidden="true" poster="../jpg/kastamonuKalesi.jpg" src="../video/sehir.mp4#t=0.1"></video>
+  <div class="shell">
+    <p class="eyebrow"><span>04</span> Memleketim</p>
+    <h1 id="sayfa-baslik">Kastamonu</h1>
+    <p>Ailemin memleketi Kastamonu: Küre Dağları’nın kanyonlarından Karadeniz koylarına, ahşap camilerden İstiklal Yolu’na.</p>
+  </div>
+  <button class="motion-toggle video-toggle" type="button" hidden>Videoları durdur</button>
 </section>
 <div class="shell flow content-end">
   <section class="gallery" data-gallery aria-label="Kastamonu fotoğraf galerisi" aria-describedby="galeri-yardim">
@@ -46,10 +51,16 @@
       <div class="gallery-buttons"><button type="button" data-prev aria-label="Önceki fotoğraf">←</button><button type="button" data-next aria-label="Sonraki fotoğraf">→</button></div>
     </div>
   </section>
-  <section aria-labelledby="duraklar"><div class="section-heading"><p class="eyebrow"><span>01–04</span> Gezi notları</p><h2 id="duraklar">Dört durak</h2></div><div class="pair"><article class="panel place-card" id="kastamonukalesi"><p class="eyebrow"><span>01</span> Şehir merkezi</p><h3>Kastamonu Kalesi</h3><p>Şehir merkezine hâkim bir tepede yükselen Kastamonu Kalesi, şehre yukarıdan bakabileceğiniz tarihî bir yapı.</p></article>
-<article class="panel place-card" id="valla"><p class="eyebrow"><span>02</span> Pınarbaşı</p><h3>Valla Kanyonu</h3><p>Pınarbaşı’ndaki Valla Kanyonu, sarp kayalıkları ve geniş vadi manzarasıyla Kastamonu’nun en etkileyici doğal duraklarından biri.</p></article>
-<article class="panel place-card" id="gideros"><p class="eyebrow"><span>03</span> Cide</p><h3>Gideros Koyu</h3><p>Cide’deki Gideros Koyu, ormanların Karadeniz’le buluştuğu sakin bir kıyı.</p></article>
-<article class="panel place-card" id="nasrullah"><p class="eyebrow"><span>04</span> Şehir merkezi</p><h3>Nasrullah Camii</h3><p>Şehir merkezindeki Nasrullah Camii, Kastamonu’nun tarihî yapılarından biri. Yakınındaki şadırvan ve taş köprüyle birlikte şehrin dokusunu yansıtıyor.</p></article></div></section>
+  <section aria-labelledby="duraklar"><div class="section-heading"><p class="eyebrow"><span>04.1</span> Gezi notları</p><h2 id="duraklar">Görülecek yerler</h2></div><div class="stops"><article class="media-card place-card stop" id="kastamonukalesi"><div class="stop-media"><img src="../jpg/kastamonuKalesi.jpg" alt="Tepedeki Kastamonu Kalesi" loading="lazy" decoding="async"></div><div><p class="eyebrow">Şehir merkezi</p><h3>Kastamonu Kalesi</h3><p>Şehre hâkim kayalık tepede yükselen kale, kiremit çatılı eski mahalleleri yukarıdan görmek için en iyi nokta.</p></div></article>
+<article class="media-card place-card stop" id="valla"><div class="stop-media"><img src="../jpg/vallaKanyonu.jpg" alt="Valla Kanyonu kayalıkları" loading="lazy" decoding="async"></div><div><p class="eyebrow">Pınarbaşı</p><h3>Valla Kanyonu</h3><p>Yaklaşık 12 kilometre uzunluğunda, yer yer 1.100 metreye varan derinlikte. Küre Dağları’nın en sarp yerlerinden; geçişi için izin ve profesyonel rehber gerekir.</p></div></article>
+<article class="media-card place-card stop"><div class="stop-media"><video data-loop muted loop playsinline preload="metadata" aria-hidden="true" src="../video/horma.mp4#t=0.1"></video></div><div><p class="eyebrow">Havadan</p><h3>Kanyon seyir terası</h3><p>Uçurumun kenarına kurulu ahşap teras ve yürüyüş yolu, Kastamonu’nun kanyonlarına kuş bakışı açılıyor.</p></div></article>
+<article class="media-card place-card stop"><div class="stop-media"><video data-loop muted loop playsinline preload="metadata" aria-hidden="true" src="../video/ilica.mp4#t=0.1"></video></div><div><p class="eyebrow">Pınarbaşı</p><h3>Horma Kanyonu ve Ilıca Şelalesi</h3><p>Horma Kanyonu boyunca uzanan yaklaşık 3 kilometrelik ahşap yol, altındaki doğal havuzla serin bir durak olan Ilıca Şelalesi’ne varır.</p></div></article>
+<article class="media-card place-card stop" id="gideros"><div class="stop-media"><img src="../jpg/gideros.jpeg" alt="Gideros Koyu" loading="lazy" decoding="async"></div><div><p class="eyebrow">Cide</p><h3>Gideros Koyu</h3><p>Cide merkezine yaklaşık 12 kilometre uzaklıkta, ormanla çevrili, Karadeniz’in dalgasından korunan sakin bir koy.</p></div></article>
+<article class="media-card place-card stop" id="nasrullah"><div class="stop-media"><img src="../jpg/nasrullah.jpg" alt="Nasrullah Camii avlusu" loading="lazy" decoding="async"></div><div><p class="eyebrow">Şehir merkezi</p><h3>Nasrullah Camii</h3><p>1506’da Kadı Nasrullah tarafından yaptırıldı. Mehmet Âkif Ersoy, Kurtuluş Savaşı sırasında burada halka vaaz verdi.</p></div></article>
+<article class="media-card place-card stop"><div class="stop-media"><video data-loop muted loop playsinline preload="metadata" aria-hidden="true" src="../video/kaya.mp4#t=0.1"></video></div><div><p class="eyebrow">Havadan</p><h3>Sarp yamaçlar</h3><p>Kayalıkların büyüklüğü, teraslardaki insanlarla kıyaslayınca daha iyi anlaşılıyor.</p></div></article></div></section>
+  <section class="panel" aria-labelledby="tarih"><p class="eyebrow"><span>04.2</span> Tarih</p><h2 id="tarih">İz bırakan anlar</h2><ol class="timeline"><li><span>1366</span><div><h3>Mahmut Bey Camii</h3><p>Merkeze bağlı Kasaba köyündeki ahşap direkli cami, çivisiz ahşap işçiliği ve kalem işi süslemeleriyle ünlü. 2023’te “Anadolu’nun Ortaçağ Dönemi Ahşap Hipostil Camileri” ile UNESCO Dünya Mirası Listesi’ne girdi.</p></div></li><li><span>1461</span><div><h3>Candaroğulları</h3><p>Anadolu’nun en uzun ömürlü beyliklerinden biri olan Candaroğulları’nın merkeziydi. Beylik 1461’de Osmanlı’ya katıldı.</p></div></li><li><span>1921</span><div><h3>İstiklal Yolu</h3><p>Cephane İnebolu’dan Ankara’ya Kastamonu üzerinden taşındı. Sırtında cephane taşırken donarak hayatını kaybeden Şerife Bacı bu mücadelenin simgesidir.</p></div></li><li><span>1925</span><div><h3>Şapka Devrimi</h3><p>Atatürk, Ağustos 1925’teki Kastamonu ve İnebolu gezisinde şapka ve kıyafet devrimini halka anlattı.</p></div></li></ol></section>
+  <section aria-labelledby="lezzet"><div class="section-heading"><p class="eyebrow"><span>04.3</span> Sofra</p><h2 id="lezzet">Kastamonu lezzetleri</h2></div><div class="foods"><article class="panel"><h3>Taşköprü sarımsağı</h3><p>Coğrafi işaretli, keskin aromalı.</p></article><article class="panel"><h3>Daday etli ekmeği</h3><p>İnce hamur, bol kıymalı iç.</p></article><article class="panel"><h3>Çekme helva</h3><p>Tel tel dağılan geleneksel tatlı.</p></article><article class="panel"><h3>Siyez bulguru</h3><p>Kadim siyez buğdayından.</p></article><article class="panel"><h3>Kastamonu pastırması</h3><p>Çemeninde Taşköprü sarımsağı.</p></article><article class="panel"><h3>Banduma</h3><p>Hindi suyuyla ıslatılan yufka yemeği, Devrekani’den.</p></article></div></section>
+  <p class="credits">Videolar: Pexels — <a href="https://www.pexels.com/video/29340553/" target="_blank" rel="noopener noreferrer">kanyon yolu</a> <a href="https://www.pexels.com/video/29340554/" target="_blank" rel="noopener noreferrer">kaya basamakları</a> <a href="https://www.pexels.com/video/18387033/" target="_blank" rel="noopener noreferrer">şelale</a> <a href="https://www.pexels.com/video/19733222/" target="_blank" rel="noopener noreferrer">şehir</a> </p>
 </div>
 </main>
 <footer class="site-footer">

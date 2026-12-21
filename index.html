@@ -9,6 +9,8 @@
   <link rel="icon" href="jpg/is-monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <script src="html/script.js" defer></script>
+  <script src="html/effects.js" defer></script>
+  <script src="html/gather.js" defer></script>
 </head>
 <body id="ust" class="home-page">
 <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -30,6 +32,9 @@
 </header>
 <main id="icerik" tabindex="-1">
 <section class="hero" aria-labelledby="ana-baslik">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <button class="motion-toggle" type="button" hidden>Hareketi durdur</button>
   <div class="shell hero-grid">
     <div class="hero-copy">
       <p class="eyebrow"><span>01</span> Kişisel web sitesi</p>
@@ -44,6 +49,19 @@
       <img src="jpg/ben-portre.webp" alt="İlker Ahmet Söyük’ün portresi" width="960" height="988" fetchpriority="high" decoding="async">
       <figcaption><span>İlker Ahmet Söyük</span><span>Kişisel arşiv</span></figcaption>
     </figure>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div><span>Kastamonu</span><span>Bilgisayar Mühendisliği</span><span>Fenerbahçe</span><span>Kamp &amp; doğa</span><span>Web geliştirme</span><span>Hentbol</span><span>Kastamonu</span><span>Bilgisayar Mühendisliği</span><span>Fenerbahçe</span><span>Kamp &amp; doğa</span><span>Web geliştirme</span><span>Hentbol</span><span>Kastamonu</span><span>Bilgisayar Mühendisliği</span><span>Fenerbahçe</span><span>Kamp &amp; doğa</span><span>Web geliştirme</span><span>Hentbol</span><span>Kastamonu</span><span>Bilgisayar Mühendisliği</span><span>Fenerbahçe</span><span>Kamp &amp; doğa</span><span>Web geliştirme</span><span>Hentbol</span></div></div>
+<section class="gather" aria-labelledby="parcalar">
+  <canvas aria-hidden="true"></canvas>
+  <div class="gather-inner">
+    <h2 id="parcalar">Beni anlatan parçalar</h2>
+    <ul>
+      <li><a href="html/ozgecmisim.html"><small>Eğitim</small><strong>Bilgisayar Mühendisliği</strong></a></li>
+      <li><a href="html/memleketim.html"><small>Memleket</small><strong>Kastamonu</strong></a></li>
+      <li><a href="html/ilgiAlanlarim.html"><small>Doğa &amp; spor</small><strong>Kamp, hentbol</strong></a></li>
+      <li><a href="html/takimim.html"><small>Takım</small><strong>Fenerbahçe</strong></a></li>
+    </ul>
   </div>
 </section>
 <section class="shell home-about section-pad" aria-labelledby="hakkimda">

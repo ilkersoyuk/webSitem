@@ -230,3 +230,59 @@ h3 { font-size: 1.11rem; line-height: 1.33; }
   .cv-layout { grid-template-columns: 1.5fr 1fr; }
   .panel { break-inside: avoid; background: white !important; }
 }
+
+/* 6. Home effects (html/effects.js) */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero-bg { position: absolute; z-index: -2; inset: -4%; background: linear-gradient(100deg, #0b1f19f2 20%, #0d261fc7 55%, #112d2566), url(../jpg/vallaKanyonu.jpg) center 42% / cover; translate: calc(var(--px, 0) * -28px) calc(var(--py, 0) * -20px); transition: translate .3s ease-out; animation: drift 24s ease-in-out infinite alternate; }
+.hero-canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+.hero-portrait { translate: calc(var(--px, 0) * 16px) calc(var(--py, 0) * 12px); transition: translate .3s ease-out; }
+.motion-toggle { position: absolute; z-index: 1; right: var(--space); bottom: .6rem; min-height: 44px; padding: .3rem .9rem; border: 1px solid #86a095; border-radius: 2rem; background: #0d261fcc; color: var(--on-dark); font-size: .8rem; }
+.marquee { overflow: hidden; background: var(--gold); color: var(--forest); white-space: nowrap; }
+.marquee > div { display: flex; width: max-content; animation: marquee 50s linear infinite; }
+.marquee span { padding: .7rem 0; font: italic 1.25rem var(--display); }
+.marquee span::after { content: '✦'; padding-inline: 1.6rem; font-style: normal; }
+.index-tile { position: relative; }
+.index-tile::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), #ebcc8d66, transparent 70%); opacity: 0; transition: opacity .25s; }
+.index-tile:hover::after { opacity: 1; }
+.reveal { opacity: 0; translate: 0 2.2rem; transition: opacity .7s, translate .7s, transform .15s; }
+.reveal.is-in, .reveal:focus-within, .reveal:focus { opacity: 1; translate: 0; }
+.motion-paused .hero-bg, .motion-paused .marquee > div { animation-play-state: paused; }
+@keyframes drift { to { transform: scale(1.12) translate(-1.5%, -1%); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .hero-bg, .marquee > div { animation: none; } }
+@media print { .hero-canvas, .motion-toggle, .marquee { display: none; } }
+@media (max-width: 42rem) { .hero-grid { padding-bottom: 4rem; } }
+
+/* 7. Toplanan kartlar + 3D (html/gather.js) */
+.gather { position: relative; isolation: isolate; overflow: clip; min-height: min(46rem, 92vh); display: grid; place-items: center; background: #0b1c17; color: var(--on-dark); --p: 1; }
+.gather canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.gather-inner { width: min(100% - 2 * var(--space), 46rem); text-align: center; padding-block: 3rem; pointer-events: none; }
+.gather h2 { text-shadow: 0 2px 18px #000; margin-bottom: 1.6rem; }
+.gather ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.gather li { translate: calc(var(--x) * (1 - var(--p))) calc(var(--y) * (1 - var(--p))); rotate: calc(var(--r) * (1 - var(--p))); }
+.gather li:nth-child(1) { --x: -55vw; --y: -14rem; --r: -18deg; }
+.gather li:nth-child(2) { --x: 55vw; --y: -10rem; --r: 16deg; }
+.gather li:nth-child(3) { --x: -50vw; --y: 13rem; --r: 14deg; }
+.gather li:nth-child(4) { --x: 50vw; --y: 15rem; --r: -15deg; }
+.gather li:focus-within { translate: 0; rotate: 0deg; }
+.gather a { display: block; padding: 1.2rem; border-radius: 1rem; background: #fffdf7e8; color: var(--ink); text-decoration: none; box-shadow: 0 18px 40px #0007; pointer-events: auto; }
+.gather small, .gather strong { display: block; }
+.gather strong { font: 400 1.35rem/1.2 var(--display); }
+
+/* 8. Kastamonu (html/media.js) */
+.city-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: min(40rem, 82vh); padding-block: 4rem 4.5rem; color: var(--on-dark); background: var(--forest); }
+.city-hero > video { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.city-hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(#0b1f1933, #0b1f19e6); }
+.city-hero .eyebrow { color: var(--gold); }
+.city-hero p:not(.eyebrow) { max-width: 46ch; margin-top: 1rem; font-size: 1.15rem; }
+.stops { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.2rem; }
+.stop-media { padding: 0 !important; overflow: hidden; }
+.stop .stop-media > * { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: scale .5s; }
+.stop:hover .stop-media > * { scale: 1.07; }
+.stop-media > img { animation: drift 18s ease-in-out infinite alternate; }
+.motion-paused .stop-media > img { animation-play-state: paused; }
+.foods { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.credits { font-size: .85rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .stop-media > img { animation: none; } }
+@media print { .gather canvas, video { display: none; } }
+.gather h2 { display: inline-block; padding: .4rem 1.2rem; border-radius: 1rem; background: #0b1c17d9; }
