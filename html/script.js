@@ -1,3 +1,4 @@
+const tx = (tr, en) => (document.documentElement.lang === 'en' ? en : tr);
 (() => {
   'use strict';
 
@@ -60,9 +61,18 @@
         if (!card.hidden) shown += 1;
       }
       for (const group of document.querySelectorAll('[data-group]')) group.hidden = !group.querySelector('[data-cats]:not([hidden])');
-      count.textContent = `${shown} proje gösteriliyor`;
+      count.textContent = tx(`${shown} proje gösteriliyor`, `${shown} projects shown`);
     });
     filters.hidden = false;
+    // Detaydan geri dönüldüğünde seçili kategori korunur.
+    try {
+      const saved = sessionStorage.getItem('projectFilter');
+      filters.addEventListener('click', (event) => {
+        const chosen = event.target.closest('button[data-filter]');
+        if (chosen) sessionStorage.setItem('projectFilter', chosen.dataset.filter);
+      });
+      if (saved) filters.querySelector(`button[data-filter="${saved}"]`)?.click();
+    } catch { /* depolama kapalı */ }
   }
 
   const gallery = document.querySelector('[data-gallery]');
@@ -128,9 +138,9 @@
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(copy.dataset.copy);
-        note.textContent = '✓ Kopyalandı';
+        note.textContent = tx('✓ Kopyalandı', '✓ Copied');
       } catch {
-        note.textContent = 'Kopyalanamadı; adresi elle seçin.';
+        note.textContent = tx('Kopyalanamadı; adresi elle seçin.', 'Could not copy; select the address.');
       }
       setTimeout(() => { note.textContent = ''; }, 3000);
     });
@@ -156,16 +166,16 @@
     let sending = false;
 
     if (key) {
-      submitLabel.textContent = 'Mesaj gönder';
-      document.querySelector('#contact-note').textContent = 'Mesajınız Web3Forms hizmeti üzerinden e-posta adresime iletilir.';
-      document.querySelector('#mesaj').textContent = 'Mesaj gönderin';
+      submitLabel.textContent = tx('Mesaj gönder', 'Send message');
+      document.querySelector('#contact-note').textContent = tx('Mesajınız Web3Forms hizmeti üzerinden e-posta adresime iletilir.', 'Your message is delivered to my email via Web3Forms.');
+      document.querySelector('#mesaj').textContent = tx('Mesaj gönderin', 'Send a message');
     }
 
     const check = (field) => {
       const value = field.value.trim();
-      if (field === name) return value.length < 2 ? 'Lütfen adınızı girin (en az 2 karakter).' : '';
-      if (field === email) return emailPattern.test(value) ? '' : 'Geçerli bir e-posta adresi girin.';
-      return value ? '' : 'Lütfen mesajınızı yazın.';
+      if (field === name) return value.length < 2 ? tx('Lütfen adınızı girin (en az 2 karakter).', 'Please enter your name (at least 2 characters).') : '';
+      if (field === email) return emailPattern.test(value) ? '' : tx('Geçerli bir e-posta adresi girin.', 'Enter a valid email address.');
+      return value ? '' : tx('Lütfen mesajınızı yazın.', 'Please write your message.');
     };
     const showError = (field, text) => {
       form.querySelector(`#${field.id}-error`).textContent = text;
@@ -204,7 +214,7 @@
       sending = state;
       submit.disabled = state;
       submit.classList.toggle('is-sending', state);
-      submitLabel.textContent = state ? 'Gönderiliyor…' : 'Mesaj gönder';
+      submitLabel.textContent = state ? tx('Gönderiliyor…', 'Sending…') : tx('Mesaj gönder', 'Send message');
     };
     const send = async () => {
       const { from, reply, topic, text } = values();
@@ -223,10 +233,10 @@
         if (!response.ok || !data.success) throw new Error(data.message || response.status);
         lastSent = Date.now();
         form.reset();
-        showResult('success', '✓ Mesajınız başarıyla iletildi.');
+        showResult('success', tx('✓ Mesajınız başarıyla iletildi.', '✓ Your message was sent.'));
       } catch (error) {
         console.warn('Mesaj gönderilemedi:', error);
-        showResult('error', 'Mesaj gönderilemedi. Aşağıdaki taslakla e-posta uygulamanızdan gönderebilirsiniz.');
+        showResult('error', tx('Mesaj gönderilemedi. Aşağıdaki taslakla e-posta uygulamanızdan gönderebilirsiniz.', 'Could not send. Use the draft below from your email app.'));
         showDraft();
       } finally {
         clearTimeout(timeout);
@@ -268,11 +278,37 @@
       }
       // Spam koruması: görünmez kutu, çok hızlı doldurma ve art arda gönderim.
       if (trap.checked) return;
-      if (Date.now() - startedAt < 3000) { showResult('error', 'Çok hızlı gönderildi. Birkaç saniye sonra tekrar deneyin.'); return; }
-      if (Date.now() - lastSent < 30000) { showResult('error', 'Yeni bir mesaj için 30 saniye bekleyin.'); return; }
+      if (Date.now() - startedAt < 3000) { showResult('error', tx('Çok hızlı gönderildi. Birkaç saniye sonra tekrar deneyin.', 'Sent too quickly. Try again in a few seconds.')); return; }
+      if (Date.now() - lastSent < 30000) { showResult('error', tx('Yeni bir mesaj için 30 saniye bekleyin.', 'Wait 30 seconds before sending another message.')); return; }
       send();
     });
     updateCounter();
     form.hidden = false;
   }
+})();
+
+// İlçe seçici
+(() => {
+  const pins = document.querySelectorAll('[data-district]');
+  const show = (key) => {
+    for (const pin of pins) pin.setAttribute('aria-pressed', String(pin.dataset.district === key));
+    for (const panel of document.querySelectorAll('[data-district-panel]')) panel.hidden = panel.dataset.districtPanel !== key;
+  };
+  for (const pin of pins) pin.addEventListener('click', () => show(pin.dataset.district));
+  if (pins.length) show('arac');
+})();
+
+// Proje görsellerini büyütme
+(() => {
+  const dialog = document.querySelector('dialog.lightbox');
+  if (!dialog?.showModal) return;
+  const big = dialog.querySelector('img');
+  for (const image of document.querySelectorAll('img[data-zoom]')) {
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    const open = () => { big.src = image.src; big.alt = image.alt; dialog.showModal(); };
+    image.addEventListener('click', open);
+    image.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
+  }
+  if (!document.querySelector('.gallery')) dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 })();

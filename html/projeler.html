@@ -11,7 +11,7 @@
   <meta property="og:title" content="Projelerim | İlker Ahmet Söyük">
   <meta property="og:description" content="İlker Ahmet Söyük’ün web, mobil, IoT, otomasyon, oyun ve yapay zekâ projeleri.">
   <meta property="og:url" content="https://ilkersoyuk.github.io/webSitem/html/projeler.html">
-  <meta property="og:image" content="https://ilkersoyuk.github.io/webSitem/jpg/vallaKanyonu.jpg">
+  <meta property="og:image" content="https://ilkersoyuk.github.io/webSitem/jpg/paylasim/projeler.jpg">
   <link rel="icon" href="../jpg/is-monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/site.css">
   <script src="script.js" defer></script>
@@ -21,6 +21,7 @@
 <header class="site-header" data-header>
   <div class="shell header-inner">
     <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">İS</span><span>İlker Ahmet Söyük</span></a>
+    <div class="lang" role="group" aria-label="Dil"><a href="projeler.html" hreflang="tr" lang="tr" aria-current="true">TR</a><a href="../en/projects.html" hreflang="en" lang="en">EN</a></div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menü <span class="menu-icon" aria-hidden="true"></span></button>
     <nav id="site-nav" aria-label="Ana menü">
       <ul>
@@ -44,117 +45,107 @@
   <div class="filters" data-filters role="group" aria-label="Kategoriye göre filtrele" hidden><button type="button" data-filter="all" aria-pressed="true">Tümü</button><button type="button" data-filter="web" aria-pressed="false">Web</button><button type="button" data-filter="mobil" aria-pressed="false">Mobil</button><button type="button" data-filter="iot" aria-pressed="false">IoT &amp; Elektronik</button><button type="button" data-filter="otomasyon" aria-pressed="false">Otomasyon</button><button type="button" data-filter="oyun" aria-pressed="false">Oyun</button><button type="button" data-filter="yapayzeka" aria-pressed="false">Yapay Zekâ</button><button type="button" data-filter="konsept" aria-pressed="false">Konseptler</button></div>
   <p class="sr-only" role="status" data-count></p>
   <section data-group aria-labelledby="one-cikan"><h2 id="one-cikan">Öne çıkan projeler</h2><div class="projects"><article class="project-card" data-cats="mobil web">
-  <div class="project-cover cover-mobil" aria-hidden="true">Us</div>
+  <img class="project-cover" src="../jpg/proje/ustadefter-ana.webp" alt="UstaDefter ekran görüntüsü veya fotoğrafı" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Aktif geliştirme</p>
     <h3><a class="card-link" href="proje-ustadefter.html">UstaDefter</a></h3>
     <p>Marangozlar ve küçük işletmeler için dijital sipariş, ödeme ve teslimat yönetimi.</p>
-    <ul class="tokens"><li>Flutter</li><li>Dart</li><li>JavaScript</li><li>HTML5</li></ul>
+    <ul class="tokens"><li>Flutter</li><li>Dart</li><li>JavaScript</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span><a class="card-demo" href="https://ilkersoyuk.github.io/ustadefter-demo/" target="_blank" rel="noopener noreferrer">Canlı demo<span aria-hidden="true"> ↗</span><span class="sr-only"> (yeni sekmede)</span></a></p>
   </div>
-</article>
-<article class="project-card" data-cats="otomasyon">
-  <div class="project-cover cover-otomasyon" aria-hidden="true">PD</div>
+</article><article class="project-card" data-cats="otomasyon">
+  <img class="project-cover" src="../jpg/proje/pdks-sema.svg" alt="PDKS akış şeması" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Geliştirilmiş proje</p>
     <h3><a class="card-link" href="proje-pdks.html">PDKS</a></h3>
     <p>Akıllı personel ve öğrenci giriş-çıkış takip sistemi.</p>
-    <ul class="tokens"><li>Python</li><li>MySQL</li><li>TCP/IP</li><li>PyZK</li></ul>
+    <ul class="tokens"><li>Python</li><li>MySQL</li><li>TCP/IP</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="iot">
-  <div class="project-cover cover-iot" aria-hidden="true">Sm</div>
+</article><article class="project-card" data-cats="iot">
+  <img class="project-cover" src="../jpg/proje/smartpark-maket.webp" alt="SmartPark ekran görüntüsü veya fotoğrafı" width="1400" height="1050" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Donanım prototipi</p>
     <h3><a class="card-link" href="proje-smartpark.html">SmartPark</a></h3>
     <p>Sensörlerle doluluk izleyen akıllı otopark sistemi.</p>
-    <ul class="tokens"><li>ESP32</li><li>C++</li><li>Arduino</li><li>MQTT</li></ul>
+    <ul class="tokens"><li>ESP32</li><li>C++</li><li>FreeRTOS</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="web">
-  <div class="project-cover cover-web" aria-hidden="true">Ye</div>
+</article><article class="project-card" data-cats="web">
+  <img class="project-cover" src="../jpg/proje/yerlik-sema.svg" alt="Yerlik akış şeması" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Prototip / MVP</p>
     <h3><a class="card-link" href="proje-yerlik.html">Yerlik</a></h3>
     <p>Boş alanları depolama ihtiyacıyla buluşturan pazaryeri.</p>
-    <ul class="tokens"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive tasarım</li></ul>
+    <ul class="tokens"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="oyun">
-  <div class="project-cover cover-oyun" aria-hidden="true">6K</div>
+</article><article class="project-card" data-cats="oyun">
+  <img class="project-cover" src="../jpg/proje/altinci-kat-kapak.webp" alt="6. Kat ekran görüntüsü veya fotoğrafı" width="1280" height="720" loading="lazy" decoding="async">
   <div class="project-body">
-    <p class="status">Prototip geliştirme</p>
+    <p class="status">Ekip testi aşamasında prototip</p>
     <h3><a class="card-link" href="proje-altinci-kat.html">6. Kat</a></h3>
-    <p>Takımca eşya taşımaya dayalı, fizik tabanlı kooperatif oyun.</p>
-    <ul class="tokens"><li>Unity</li><li>C#</li><li>Blender</li><li>3D fizik</li></ul>
+    <p>Takımca eşya taşımaya dayalı, fizik tabanlı nakliye oyunu.</p>
+    <ul class="tokens"><li>Unity</li><li>C#</li><li>3D fizik</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="iot">
-  <div class="project-cover cover-iot" aria-hidden="true">Sm</div>
+</article><article class="project-card" data-cats="iot">
+  <img class="project-cover" src="../jpg/proje/smartbell-sema.svg" alt="SmartBell akış şeması" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Donanım geliştirme</p>
     <h3><a class="card-link" href="proje-smartbell.html">SmartBell</a></h3>
     <p>İnternetsiz çalışan, modüler kablosuz kapı zili.</p>
-    <ul class="tokens"><li>ESP32</li><li>Arduino</li><li>C++</li><li>RF 433 MHz</li></ul>
+    <ul class="tokens"><li>ESP32</li><li>Arduino</li><li>C++</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
 </article></div></section>
   <section data-group aria-labelledby="diger"><h2 id="diger">Diğer çalışmalar</h2><div class="projects"><article class="project-card" data-cats="web">
-  <div class="project-cover cover-web" aria-hidden="true">Pa</div>
+  <img class="project-cover" src="../jpg/proje/patitakip-panel.webp" alt="PatiTakip ekran görüntüsü veya fotoğrafı" width="1280" height="1040" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Akademik proje</p>
     <h3><a class="card-link" href="proje-patitakip.html">PatiTakip</a></h3>
-    <p>Veteriner klinikleri için web uygulaması.</p>
-    <ul class="tokens"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive tasarım</li></ul>
+    <p>Veteriner kliniği için randevu ve hasta takip sistemi.</p>
+    <ul class="tokens"><li>ASP.NET Core MVC</li><li>C#</li><li>Entity Framework Core</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="mobil konsept">
-  <div class="project-cover cover-mobil" aria-hidden="true">Şa</div>
+</article><article class="project-card" data-cats="mobil konsept">
+  <img class="project-cover" src="../jpg/proje/sarjim-sema.svg" alt="Şarjım akış şeması" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Ürün tasarımı</p>
     <h3><a class="card-link" href="proje-sarjim.html">Şarjım</a></h3>
     <p>Elektrikli araç şarj süresi ve maliyeti için uygulama konsepti.</p>
-    <ul class="tokens"><li>Flutter (planlanan)</li><li>Dart (planlanan)</li><li>Veri görselleştirme</li><li>Mobil geliştirme</li></ul>
+    <ul class="tokens"><li>Flutter (planlanan)</li><li>Dart (planlanan)</li><li>Veri görselleştirme</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="web">
-  <div class="project-cover cover-web" aria-hidden="true">HG</div>
+</article><article class="project-card" data-cats="web">
+  <img class="project-cover" src="../jpg/proje/hgs-sema.svg" alt="HGS Geçiş ve Tahsilat Yönetimi akış şeması" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
-    <p class="status">Geliştirme aşamasında</p>
-    <h3><a class="card-link" href="proje-hgs.html">HGS — Ortak Yönetim Paneli</a></h3>
-    <p>İşlem ve verileri tek ekrandan izlemeyi amaçlayan panel.</p>
-    <ul class="tokens"><li>Web</li><li>Yönetim paneli</li><li>Arayüz tasarımı</li></ul>
+    <p class="status">Geliştirilmiş proje</p>
+    <h3><a class="card-link" href="proje-hgs.html">HGS Geçiş ve Tahsilat Yönetimi</a></h3>
+    <p>Araç kiralamada HGS geçişlerini listeleyen ve tahsilat raporu üreten panel.</p>
+    <ul class="tokens"><li>Web</li><li>Yönetim paneli</li><li>PDF raporlama</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="mobil iot">
-  <div class="project-cover cover-mobil" aria-hidden="true">NF</div>
+</article><article class="project-card" data-cats="mobil iot">
+  <img class="project-cover" src="../jpg/proje/nfc-sema.svg" alt="NFC Dijital Kart Sistemi akış şeması" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Akademik prototip</p>
     <h3><a class="card-link" href="proje-nfc.html">NFC Dijital Kart Sistemi</a></h3>
     <p>NFC kartlarla dijital kart ve bakiye yönetimi prototipi.</p>
-    <ul class="tokens"><li>NFC</li><li>Firebase</li><li>Android</li><li>MIT App Inventor</li></ul>
+    <ul class="tokens"><li>NFC</li><li>Firebase</li><li>Android</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="mobil iot">
-  <div class="project-cover cover-mobil" aria-hidden="true">BL</div>
+</article><article class="project-card" data-cats="mobil iot">
+  <img class="project-cover" src="../jpg/proje/ble-scanner-sema.svg" alt="BLE Scanner akış şeması" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Akademik prototip</p>
     <h3><a class="card-link" href="proje-ble-scanner.html">BLE Scanner</a></h3>
     <p>Çevredeki Bluetooth LE cihazlarını tarayan uygulama.</p>
-    <ul class="tokens"><li>Bluetooth Low Energy</li><li>Android</li><li>Beacon</li><li>MIT App Inventor</li></ul>
+    <ul class="tokens"><li>Bluetooth Low Energy</li><li>Android</li><li>Beacon</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="otomasyon">
-  <div class="project-cover cover-otomasyon" aria-hidden="true">Eğ</div>
+</article><article class="project-card" data-cats="otomasyon">
+  <img class="project-cover" src="../jpg/proje/basvuru-otomasyonu-sema.svg" alt="Eğitim Kurumu Başvuru Otomasyonu akış şeması" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Geliştirme çalışması</p>
     <h3><a class="card-link" href="proje-basvuru-otomasyonu.html">Eğitim Kurumu Başvuru Otomasyonu</a></h3>
@@ -162,24 +153,22 @@
     <ul class="tokens"><li>Masaüstü yazılımı</li><li>Sunucu yapılandırması</li><li>Hata analizi</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="yapayzeka">
-  <div class="project-cover cover-yapayzeka" aria-hidden="true">Az</div>
+</article><article class="project-card" data-cats="yapayzeka">
+  <img class="project-cover" src="../jpg/proje/aztuhaf-sema.svg" alt="AzTuhaf akış şeması" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Aktif içerik projesi</p>
     <h3><a class="card-link" href="proje-aztuhaf.html">AzTuhaf</a></h3>
     <p>Yapay zekâ destekli animasyon ve hikâye üretimi.</p>
-    <ul class="tokens"><li>Üretken yapay zekâ</li><li>Google AI Studio</li><li>Metinden sese</li><li>Komut mühendisliği</li></ul>
+    <ul class="tokens"><li>Üretken yapay zekâ</li><li>Google AI Studio</li><li>Metinden sese</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
-</article>
-<article class="project-card" data-cats="web">
-  <div class="project-cover cover-web" aria-hidden="true">Ki</div>
+</article><article class="project-card" data-cats="web">
+  <img class="project-cover" src="../jpg/proje/site-ana.webp" alt="Kişisel Web Sitesi ekran görüntüsü veya fotoğrafı" width="1280" height="800" loading="lazy" decoding="async">
   <div class="project-body">
     <p class="status">Yayında</p>
     <h3><a class="card-link" href="proje-kisisel-site.html">Kişisel Web Sitesi</a></h3>
     <p>Şu an gezdiğiniz site.</p>
-    <ul class="tokens"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Three.js</li></ul>
+    <ul class="tokens"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
     <p class="card-actions"><span aria-hidden="true">Detayları incele →</span></p>
   </div>
 </article></div></section>
@@ -188,7 +177,7 @@
 <footer class="site-footer">
   <div class="shell footer-inner">
     <div><a class="footer-name" href="../index.html">İlker Ahmet Söyük</a><p>Bilgisayar mühendisliği öğrencisi · İstanbul / Sakarya</p></div>
-    <nav class="footer-links" aria-label="Alt menü"><a href="../index.html">Hakkımda</a><a href="projeler.html">Projelerim</a><a href="ozgecmisim.html">Özgeçmiş</a><a href="ilgiAlanlarim.html">İlgi Alanlarım</a><a href="memleketim.html">Kastamonu</a><a href="takimim.html">Fenerbahçe</a><a href="iletisim.html">İletişim</a><a href="../en.html" lang="en">English</a></nav>
+    <nav class="footer-links" aria-label="Alt menü"><a href="../index.html">Hakkımda</a><a href="projeler.html">Projelerim</a><a href="ozgecmisim.html">Özgeçmiş</a><a href="ilgiAlanlarim.html">İlgi Alanlarım</a><a href="memleketim.html">Kastamonu</a><a href="takimim.html">Fenerbahçe</a><a href="iletisim.html">İletişim</a></nav>
     <div class="footer-links"><a href="https://github.com/ilkersoyuk" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span><span class="sr-only"> (yeni sekmede)</span></a><a href="https://www.linkedin.com/in/ilker-ahmet-s%C3%B6y%C3%BCk-a75661323/" target="_blank" rel="noopener noreferrer">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (yeni sekmede)</span></a><a href="mailto:ilker.soyuk@ogr.sakarya.edu.tr">E-posta</a><a href="#ust">Başa dön <span aria-hidden="true">↑</span></a></div>
     <p class="copyright">© 2026 İlker Ahmet Söyük</p>
   </div>

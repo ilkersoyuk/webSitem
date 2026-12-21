@@ -41,3 +41,9 @@ Anahtar boşken form yalnızca e-posta taslağı hazırlar ve hiçbir yere veri 
 - Kuruluş yılı: [Fenerbahçe Spor Kulübü tüzüğü](https://media.fenerbahce.org/getmedia/f2279e20-35af-4e5a-a333-49d52711511d/FenerbahceTuzuk.pdf.aspx#page=15)
 - 2016–17 EuroLeague: [basın bülteni](https://mediacentre.euroleague.net/uploads/communication/print_server/19438.pdf#page=1)
 - 2011–12 CEV Şampiyonlar Ligi: [arşiv](https://championsleague.cev.eu/en/history)
+
+## Diğer klasörler
+
+- `en/`: İngilizce proje, özgeçmiş ve iletişim sayfaları (ana sayfası `en.html`).
+- `cv/`: indirilebilir özgeçmiş PDF'leri (telefon ve adres içermez). Özgeçmiş değişirse yeniden üretin.
+- `jpg/proje/`: proje ekran görüntüleri ve `-sema.svg` akış şemaları. `jpg/foto/`: özgür lisanslı fotoğraflar (kaynaklar sayfa altlarında). `jpg/paylasim/`: sosyal medya paylaşım görselleri.
