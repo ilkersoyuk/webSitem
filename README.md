@@ -1,21 +1,43 @@
 # İlker Ahmet Söyük – Kişisel Site
 
-Ana sayfayı açmak için `index.html` dosyasına çift tıklayın. Siteyi bir statik sunucuda veya alt klasörde de kullanabilirsiniz; derleme, paket kurulumu veya haricî yazı tipi gerektirmez.
+Yayın adresi: https://ilkersoyuk.github.io/webSitem/
 
-- `index.html`: kişisel tanıtım ve bölüm rehberi.
-- `html/`: özgeçmiş, ilgi alanları, Kastamonu, Fenerbahçe ve iletişim. Eski `html/hakkimda.html` adresi ana sayfaya döner.
-- `css/site.css`: ortak renk, yazı, gezinme ve responsive düzen.
-- `html/script.js`: mobil menü, fotoğraf galerisi ve iletişim taslağı.
-- `jpg/`: mevcut görseller ve `ben.jpeg` dosyasından üretilen `ben-portre.webp`. Özgün fotoğrafın üzerine yazılmadı.
+Derleme veya paket kurulumu gerektirmeyen statik site. Yerelde denemek için klasörde `python -m http.server` çalıştırıp `http://localhost:8000` adresini açın.
 
-## İletişim ve harita
+## Yapı
 
-İletişim formu tarayıcıda e-posta taslağı hazırlar, sunucuya veri göndermez ve veri saklamaz. Kullanıcı taslağı kendi e-posta uygulamasında açıp gönderir. JavaScript kapalıysa doğrudan e-posta bağlantısı kullanılabilir. Kamp alanı bağlantıları seçilen şehir için harita araması açar; sitenin kendisi konum istemez veya canlı kamp listesi çekmez.
+- `index.html`: tanıtım, öne çıkan projeler, teknolojiler, ilgi alanları.
+- `html/projeler.html` ve `html/proje-*.html`: proje listesi (kategori filtreli) ve proje sayfaları.
+- `html/`: özgeçmiş, ilgi alanları, Kastamonu, Fenerbahçe, iletişim.
+- `en.html`: İngilizce özet. `404.html`, `sitemap.xml`.
+- `css/site.css`: tüm stiller.
+- `html/script.js`: menü, galeri, filtre, iletişim formu.
+- `html/effects.js`: ana sayfa canlı arka planı. `html/gather.js`: toplanan kartlar ve 3D cisimler. `html/media.js`: videolar.
+- `jpg/`, `video/`: görseller ve sıkıştırılmış videolar.
 
-## Fenerbahçe sayfası için başvuru kaynakları
+## Dış bağımlılıklar
 
-- Kuruluş yılı: [Fenerbahçe Spor Kulübü tüzüğü, madde 2](https://media.fenerbahce.org/getmedia/f2279e20-35af-4e5a-a333-49d52711511d/FenerbahceTuzuk.pdf.aspx#page=15).
-- Erkek basketbolu 2016–17 şampiyonluğu: [EuroLeague basın bülteni](https://mediacentre.euroleague.net/uploads/communication/print_server/19438.pdf#page=1).
-- Kadın voleybolu 2011–12 Avrupa Şampiyonlar Ligi: [CEV turnuva arşivi](https://championsleague.cev.eu/en/history).
+- 3D cisimler için three.js 0.170.0 jsDelivr üzerinden yüklenir. WebGL yoksa indirilmez, düz arka plan kalır.
+- İletişim formu, anahtar tanımlıysa Web3Forms hizmetine gönderir.
 
-Sayfa kulübün resmî sitesi değildir. Dışarıya yayımlamadan önce mevcut kulüp ve spor görsellerinin kullanım izinlerini kontrol edin.
+## İletişim formunu etkinleştirme
+
+1. https://web3forms.com adresinde e-posta adresinizle ücretsiz bir Access Key alın.
+2. `html/iletisim.html` içinde `data-key=""` kısmına yapıştırın.
+
+Anahtar boşken form yalnızca e-posta taslağı hazırlar ve hiçbir yere veri göndermez. Access Key herkese açık olacak şekilde tasarlanmıştır; parola değildir.
+
+## Hareket tercihi
+
+"Hareketi durdur" / "Videoları durdur" seçimi tarayıcıda (`localStorage`, `motionPaused`) saklanır.
+
+## Video ve görsel kaynakları
+
+- Videolar Pexels'ten alınmıştır; bazıları temsilî olabilir.
+- Dışarıya yayımlamadan önce kulüp ve spor görsellerinin kullanım izinlerini kontrol edin.
+
+## Fenerbahçe sayfası kaynakları
+
+- Kuruluş yılı: [Fenerbahçe Spor Kulübü tüzüğü](https://media.fenerbahce.org/getmedia/f2279e20-35af-4e5a-a333-49d52711511d/FenerbahceTuzuk.pdf.aspx#page=15)
+- 2016–17 EuroLeague: [basın bülteni](https://mediacentre.euroleague.net/uploads/communication/print_server/19438.pdf#page=1)
+- 2011–12 CEV Şampiyonlar Ligi: [arşiv](https://championsleague.cev.eu/en/history)

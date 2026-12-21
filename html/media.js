@@ -1,9 +1,11 @@
-// Arka plan videoları: yalnız ekrandayken oynar; tek düğmeyle durur.
+// Videolar yalnız ekrandayken yüklenip oynar; tek düğmeyle durur, tercih hatırlanır.
 (() => {
   const videos = document.querySelectorAll('video[data-loop]');
   const toggle = document.querySelector('.video-toggle');
   if (!videos.length || !toggle) return;
-  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stored = null;
+  try { stored = localStorage.getItem('motionPaused'); } catch { /* depolama kapalı olabilir */ }
+  let paused = stored === null ? matchMedia('(prefers-reduced-motion: reduce)').matches : stored === 'true';
   const visible = new Set();
   const update = () => {
     for (const v of videos) {
@@ -19,6 +21,10 @@
   });
   videos.forEach((v) => observer.observe(v));
   toggle.hidden = false;
-  toggle.addEventListener('click', () => { paused = !paused; update(); });
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    try { localStorage.setItem('motionPaused', String(paused)); } catch { /* yoksay */ }
+    update();
+  });
   update();
 })();
