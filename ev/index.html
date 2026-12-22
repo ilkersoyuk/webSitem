@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ev Defteri</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e1110">
+  <meta name="apple-mobile-web-app-title" content="Ev Defteri">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="ikon-192.png">
+  <link rel="apple-touch-icon" href="ikon-180.png">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="ev-adi">Ev Defteri</h1>
+      <p id="saat"></p>
+    </div>
+    <p id="ben"></p>
+  </header>
+  <main id="icerik"><p class="bos">Yükleniyor…</p></main>
+  <nav id="sekmeler" hidden aria-label="Bölümler">
+    <button data-is="sekme" data-deger="hesap">Hesap</button>
+    <button data-is="sekme" data-deger="temizlik">Temizlik</button>
+    <button data-is="sekme" data-deger="ev">Ev</button>
+  </nav>
+  <dialog id="pencere" aria-labelledby="pencere-baslik"></dialog>
+  <p id="bildirim" popover="manual" role="status"></p>
+  <noscript>Bu uygulama JavaScript gerektirir.</noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

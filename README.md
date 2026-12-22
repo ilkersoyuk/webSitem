@@ -47,3 +47,19 @@ Anahtar boşken form yalnızca e-posta taslağı hazırlar ve hiçbir yere veri 
 - `en/`: İngilizce proje, özgeçmiş ve iletişim sayfaları (ana sayfası `en.html`).
 - `cv/`: indirilebilir özgeçmiş PDF'leri (telefon ve adres içermez). Özgeçmiş değişirse yeniden üretin.
 - `jpg/proje/`: proje ekran görüntüleri ve `-sema.svg` akış şemaları. `jpg/foto/`: özgür lisanslı fotoğraflar (kaynaklar sayfa altlarında). `jpg/paylasim/`: sosyal medya paylaşım görselleri.
+
+## Ev Defteri (`ev/`)
+
+Ev arkadaşları için ortak hesap ve temizlik takibi. Yayın adresi: https://ilkersoyuk.github.io/webSitem/ev/
+
+Kurulum (bir kez):
+
+1. https://supabase.com adresinde ücretsiz proje açın.
+2. SQL Editor'a `ev/kurulum.sql` içeriğini yapıştırıp çalıştırın.
+3. Project Settings > API Keys sayfasındaki proje adresini ve **publishable** anahtarı `ev/config.js` dosyasına yazın. `secret` / `service_role` anahtarını asla yazmayın.
+4. Yayımlayın, siteyi açıp evi kurun, Ev sekmesindeki davet bağlantısını paylaşın.
+
+- Parola yoktur: ev kodunu bilen herkes kayıtları görebilir ve değiştirebilir.
+- Hesap mantığı `ev/mantik.js`, testi `node ev/test.mjs`. Kuruş paylaşımı ve temizlik dağıtımı `ev/kurulum.sql` içindedir.
+- Fiş toplamı, jsDelivr'den yüklenen Tesseract.js ile telefonda okunur. Fişin küçültülmüş kopyası veritabanında saklanır.
+- Ücretsiz Supabase projesi bir hafta hiç kullanılmazsa durur; panelden yeniden başlatılır.
